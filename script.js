@@ -15,7 +15,6 @@ class F8BETCustomerService {
         this.setupMobileMenu();
         this.setupLazyLoading();
         this.setupAccessibility();
-        this.setupBackgroundAnimation();
     }
 
     // Thiết lập event listeners
@@ -419,108 +418,6 @@ class F8BETCustomerService {
         });
     }
 
-    // Thiết lập background animation
-    setupBackgroundAnimation() {
-        this.backgroundSlide = document.querySelector('.mockup-background-container .background-slide');
-        this.animationInterval = null;
-        this.currentAnimation = 'active';
-        
-        console.log('Background slide found:', this.backgroundSlide ? 'Yes' : 'No');
-        
-        // Chỉ chạy animation nếu có background slide
-        if (this.backgroundSlide) {
-            console.log('Starting background animation setup...');
-            
-            // Preload background image
-            this.preloadBackgroundImage();
-            
-            // Bắt đầu animation sau khi preload
-            setTimeout(() => {
-                this.startBackgroundAnimation();
-            }, 1000);
-            
-            // Tạm dừng animation khi tab không active
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden) {
-                    this.pauseBackgroundAnimation();
-                } else {
-                    this.resumeBackgroundAnimation();
-                }
-            });
-        } else {
-            console.log('No background slide found!');
-        }
-    }
-
-    // Preload background image
-    preloadBackgroundImage() {
-        const imageUrl = './assets/img/feature/backgroupf1.png';
-        
-        const img = new Image();
-        img.src = imageUrl;
-        
-        console.log('Background image preloaded');
-    }
-
-    // Bắt đầu background animation
-    startBackgroundAnimation() {
-        if (this.animationInterval) {
-            clearInterval(this.animationInterval);
-        }
-        
-        console.log('Background animation started!');
-        
-        // Chuyển đổi animation mỗi 8 giây
-        this.animationInterval = setInterval(() => {
-            this.changeAnimation();
-        }, 8000);
-    }
-
-    // Chuyển đổi animation
-    changeAnimation() {
-        if (!this.backgroundSlide) return;
-        
-        // Xóa tất cả animation classes
-        this.backgroundSlide.classList.remove('active', 'zoom', 'opacity', 'continuous-rotate');
-        
-        // Chuyển đổi giữa các animation
-        const animations = ['active', 'continuous-rotate', 'zoom', 'opacity'];
-        const currentIndex = animations.indexOf(this.currentAnimation);
-        const nextIndex = (currentIndex + 1) % animations.length;
-        this.currentAnimation = animations[nextIndex];
-        
-        // Thêm animation mới
-        this.backgroundSlide.classList.add(this.currentAnimation);
-        
-        // Log để debug
-        console.log(`Animation changed to: ${this.currentAnimation}`);
-    }
-
-    // Tạm dừng background animation
-    pauseBackgroundAnimation() {
-        if (this.animationInterval) {
-            clearInterval(this.animationInterval);
-            this.animationInterval = null;
-        }
-        
-        // Tạm dừng animation CSS
-        if (this.backgroundSlide) {
-            this.backgroundSlide.style.animationPlayState = 'paused';
-        }
-    }
-
-    // Tiếp tục background animation
-    resumeBackgroundAnimation() {
-        if (!this.animationInterval) {
-            this.startBackgroundAnimation();
-        }
-        
-        // Tiếp tục animation CSS
-        if (this.backgroundSlide) {
-            this.backgroundSlide.style.animationPlayState = 'running';
-        }
-    }
-
     // Cập nhật layout
     updateLayout() {
         // Cập nhật responsive layout
@@ -680,54 +577,10 @@ function setupFooterLayout() {
     document.addEventListener('DOMContentLoaded', () => {
         console.log('DOM loaded, initializing F8BET service...');
         
-        // Debug: Kiểm tra background slides
-        const debugSlides = document.querySelectorAll('.background-slide');
-        console.log('Debug - Background slides found:', debugSlides.length);
-        debugSlides.forEach((slide, index) => {
-            console.log(`Slide ${index}:`, slide.className);
-        });
-        
         new F8BETCustomerService();
         
         // Khởi tạo Footer Slider với Slick
         initializeFooterSlider();
-        
-        // Test button functionality
-        const testButton = document.getElementById('testAnimation');
-        if (testButton) {
-            testButton.addEventListener('click', () => {
-                console.log('Test button clicked!');
-                const bg1 = document.getElementById('bg1');
-                
-                if (!bg1) return;
-                
-                // Xóa tất cả animation classes
-                bg1.classList.remove('active', 'zoom', 'opacity', 'continuous-rotate');
-                
-                // Test manual animation với các hiệu ứng mới
-                bg1.classList.add('active');
-                
-                setTimeout(() => {
-                    bg1.classList.remove('active');
-                    bg1.classList.add('continuous-rotate');
-                }, 2000);
-                
-                setTimeout(() => {
-                    bg1.classList.remove('continuous-rotate');
-                    bg1.classList.add('zoom');
-                }, 4000);
-                
-                setTimeout(() => {
-                    bg1.classList.remove('zoom');
-                    bg1.classList.add('opacity');
-                }, 6000);
-                
-                setTimeout(() => {
-                    bg1.classList.remove('opacity');
-                    bg1.classList.add('active');
-                }, 8000);
-            });
-        }
         
         // Thêm loading screen
         const loadingScreen = document.createElement('div');
